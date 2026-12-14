@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152d">
+    <title>Aadukalam | Sports Arena</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="#home" class="brand">
+        <span class="brand-mark">A</span>
+        <span class="brand-name">
+            <strong>AADUKALAM</strong>
+            <small>SPORTS ARENA</small>
+        </span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="#home">Home</a>
+        <a href="#booking">Courts</a>
+        <a href="#my-bookings">My Bookings</a>
+        <a href="#auth-section">Account</a>
+    </nav>
+
+    <div class="account-area">
+        <span id="user-info">Welcome, Player</span>
+        <button id="logout-btn" type="button" hidden>Logout</button>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-background"></div>
+
+    <div class="hero-content">
+        <span class="eyebrow">THE ULTIMATE SPORTS EXPERIENCE</span>
+
+        <h1>
+            PLAY.<br>
+            BOOK.<br>
+            <span>ENJOY!</span>
+        </h1>
+
+        <p>Your favourite sports arena, just a click away.</p>
+
+        <a href="#booking" class="hero-button">BOOK YOUR GAME</a>
+
+        <div class="hero-tags">
+            <span>FOOTBALL</span>
+            <span>BADMINTON</span>
+            <span>CRICKET</span>
+        </div>
+    </div>
+
+    <div class="comic-scene" aria-label="Comic-style sports players">
+        <div class="comic-rays"></div>
+        <div class="comic-player player-football">
+            <div class="player-head"></div>
+            <div class="player-body"></div>
+            <div class="player-leg leg-one"></div>
+            <div class="player-leg leg-two"></div>
+        </div>
+        <div class="comic-player player-badminton">
+            <div class="player-head"></div>
+            <div class="player-body"></div>
+            <div class="player-leg leg-one"></div>
+            <div class="player-leg leg-two"></div>
+        </div>
+        <div class="comic-ball"></div>
+        <div class="comic-caption">GAME ON!</div>
+    </div>
+
+    <div class="hero-bottom">
+        <span>YOUR GAME STARTS HERE</span>
+        <span>PLAY FAIR. PLAY HARD.</span>
+    </div>
+</section>
+
+<main>
+
+    <section class="feature-strip">
+        <div>
+            <span class="feature-symbol">01</span>
+            <span>SECURE BOOKING</span>
+        </div>
+        <div>
+            <span class="feature-symbol">02</span>
+            <span>INSTANT CONFIRMATION</span>
+        </div>
+        <div>
+            <span class="feature-symbol">03</span>
+            <span>PREMIUM FACILITIES</span>
+        </div>
+        <div>
+            <span class="feature-symbol">04</span>
+            <span>EASY RESERVATIONS</span>
+        </div>
+    </section>
+
+    <section class="panel auth-panel" id="auth-section">
+        <div class="section-heading">
+            <span class="eyebrow">JOIN THE GAME</span>
+            <h2>PLAYER <span>ZONE</span></h2>
+            <p>Sign in or create an account to reserve your court.</p>
+        </div>
+
+        <div class="auth-grid">
+            <div class="auth-card">
+                <span class="card-number">01 / LOGIN</span>
+                <h3>Welcome Back!</h3>
+                <p>Continue your sports journey.</p>
+
+                <form id="login-form">
+                    <label for="login-email">Email address</label>
+                    <input id="login-email" type="email"
+                           placeholder="Enter your email" required>
+
+                    <label for="login-password">Password</label>
+                    <input id="login-password" type="password"
+                           placeholder="Enter your password" required>
+
+                    <button type="submit">LOGIN</button>
+                </form>
+            </div>
+
+            <div class="auth-card register-card">
+                <span class="card-number">02 / REGISTER</span>
+                <h3>New Player?</h3>
+                <p>Create your account and get started.</p>
+
+                <form id="register-form">
+                    <label for="reg-name">Full name</label>
+                    <input id="reg-name" type="text"
+                           minlength="2" maxlength="60"
+                           placeholder="Enter your name" required>
+
+                    <label for="reg-email">Email address</label>
+                    <input id="reg-email" type="email"
+                           placeholder="Enter your email" required>
+
+                    <label for="reg-password">Password</label>
+                    <input id="reg-password" type="password"
+                           minlength="8" placeholder="Create a password"
+                           required>
+
+                    <button type="submit">CREATE ACCOUNT</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel booking-panel" id="booking">
+        <div class="section-heading">
+            <span class="eyebrow">PICK YOUR PLAYGROUND</span>
+            <h2>LET'S <span>PLAY!</span></h2>
+            <p>Select your court, date and preferred duration.</p>
+        </div>
+
+        <div class="booking-controls">
+            <div>
+                <label for="court-select">SELECT COURT</label>
+                <select id="court-select">
+                    <option value="">Loading courts...</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="date-input">SELECT DATE</label>
+                <input id="date-input" type="date">
+            </div>
+
+            <div>
+                <label for="hours-select">DURATION</label>
+                <select id="hours-select">
+                    <option value="1">1 Hour</option>
+                    <option value="2">2 Hours</option>
+                    <option value="3">3 Hours</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="slot-heading">
+            <h3>AVAILABLE TIME SLOTS</h3>
+            <span>6:00 AM — 10:00 PM</span>
+        </div>
+
+        <div class="slot-legend">
+            <span><i class="legend-dot available-dot"></i> Available</span>
+            <span><i class="legend-dot booked-dot"></i> Booked</span>
+            <span><i class="legend-dot selected-dot"></i> Selected</span>
+        </div>
+
+        <div id="slots" aria-live="polite">
+            Select a court and date to view available slots.
+        </div>
+
+        <div class="quote-card">
+            <div class="quote-heading">
+                <span>YOUR PRICE SUMMARY</span>
+                <span class="quote-label">LIVE QUOTE</span>
+            </div>
+            <div id="quote">
+                Select an available slot to view your price.
+            </div>
+        </div>
+
+        <button id="book-btn" type="button" disabled>
+            CONFIRM BOOKING
+        </button>
+
+        <p id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel bookings-panel">
+        <div class="section-heading">
+            <span class="eyebrow">YOUR GAME HISTORY</span>
+            <h2>MY <span>BOOKINGS</span></h2>
+            <p>View and manage your reservations.</p>
+        </div>
+
+        <ul id="my-bookings">
+            <li>Log in to view your bookings.</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-brand">AADUKALAM</div>
+    <h2>SPORTS BRING US TOGETHER.</h2>
+    <p>Aadukalam Sports Arena | Salem</p>
+    <small>Play fair. Play hard. Have fun.</small>
+</footer>
+
+<script src="/static/quote.js"></script>
+<script src="/static/app.js"></script>
+
+</body>
+</html>

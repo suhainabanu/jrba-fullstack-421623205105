@@ -1,0 +1,792 @@
+
+/* AI-assisted (ChatGPT), reviewed and tested by me. */
+
+:root {
+    --navy: #07152d;
+    --navy-light: #102443;
+    --panel: #10213d;
+    --yellow: #ffc928;
+    --blue: #168bff;
+    --white: #f7f9ff;
+    --muted: #a9b8d0;
+    --green: #35c98a;
+    --red: #ef6868;
+    --border: #293e5f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.5;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, a, select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.topbar {
+    min-height: 78px;
+    padding: 12px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #061126;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 5;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-mark {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    color: var(--navy);
+    background: var(--yellow);
+    font-size: 28px;
+    font-weight: 900;
+    transform: skew(-10deg);
+    border: 3px solid var(--white);
+    box-shadow: 4px 4px 0 var(--blue);
+}
+
+.brand-name strong {
+    display: block;
+    font-size: 20px;
+    letter-spacing: 1px;
+    font-style: italic;
+}
+
+.brand-name small {
+    color: var(--yellow);
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: var(--muted);
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.main-nav a:hover {
+    color: var(--yellow);
+}
+
+.account-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.account-area button {
+    margin: 0;
+}
+
+.hero {
+    min-height: 490px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 55px 6%;
+    background:
+        radial-gradient(circle at 75% 45%, #145ca2 0, transparent 36%),
+        linear-gradient(115deg, #07152d 15%, #102d55 70%, #07152d);
+    border-bottom: 5px solid var(--yellow);
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    opacity: 0.18;
+    background-image:
+        linear-gradient(120deg, transparent 48%, var(--blue) 49%, transparent 50%),
+        linear-gradient(60deg, transparent 48%, var(--yellow) 49%, transparent 50%);
+    background-size: 90px 90px;
+    animation: backgroundMove 12s linear infinite;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 490px;
+}
+
+.eyebrow {
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 82px);
+    line-height: 0.94;
+    font-weight: 1000;
+    font-style: italic;
+    letter-spacing: -3px;
+    margin: 18px 0;
+    text-shadow: 4px 5px 0 #071126;
+}
+
+.hero h1 span {
+    color: var(--yellow);
+    text-shadow: 4px 4px 0 #b66c00;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #d9e6fa;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 25px;
+    background: var(--yellow);
+    color: var(--navy);
+    font-weight: 900;
+    transform: skew(-7deg);
+    box-shadow: 5px 5px 0 #a66b00;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hero-button:hover {
+    transform: skew(-7deg) translateY(-4px);
+    box-shadow: 7px 9px 0 #a66b00;
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 28px;
+}
+
+.hero-tags span {
+    border: 1px solid var(--blue);
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    background: #0b2040;
+}
+
+.comic-scene {
+    position: absolute;
+    width: 49%;
+    height: 90%;
+    right: 3%;
+    bottom: 0;
+}
+
+.comic-rays {
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(
+        from 0deg at 50% 55%,
+        #ffc928 0deg 2deg,
+        transparent 2deg 13deg
+    );
+    opacity: 0.15;
+    animation: raysSpin 45s linear infinite;
+}
+
+.comic-player {
+    position: absolute;
+    bottom: 50px;
+    width: 125px;
+    height: 230px;
+    filter: drop-shadow(8px 9px 0 #061126);
+    animation: athleteFloat 3s ease-in-out infinite;
+}
+
+.player-football {
+    left: 25%;
+    transform: rotate(-15deg);
+}
+
+.player-badminton {
+    left: 65%;
+    transform: rotate(14deg) scale(0.9);
+    animation-delay: 0.5s;
+}
+
+.player-head {
+    width: 65px;
+    height: 68px;
+    border-radius: 48% 45% 42% 42%;
+    background: #f0b18a;
+    border: 5px solid #061126;
+    position: absolute;
+    top: 0;
+    left: 29px;
+}
+
+.player-head::before {
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 24px;
+    background: #101522;
+    border-radius: 80% 20% 20% 0;
+    top: -7px;
+    left: -6px;
+    transform: rotate(-8deg);
+}
+
+.player-body {
+    width: 88px;
+    height: 112px;
+    background: var(--blue);
+    border: 6px solid #061126;
+    border-radius: 25px 25px 13px 13px;
+    position: absolute;
+    top: 65px;
+    left: 17px;
+    transform: rotate(-8deg);
+}
+
+.player-badminton .player-body {
+    background: #e83b8d;
+}
+
+.player-leg {
+    position: absolute;
+    width: 25px;
+    height: 93px;
+    top: 160px;
+    background: #f0b18a;
+    border: 5px solid #061126;
+    border-radius: 15px;
+}
+
+.leg-one {
+    left: 28px;
+    transform: rotate(28deg);
+}
+
+.leg-two {
+    left: 78px;
+    transform: rotate(-30deg);
+}
+
+.comic-ball {
+    position: absolute;
+    width: 74px;
+    height: 74px;
+    border: 6px solid #061126;
+    border-radius: 50%;
+    background: repeating-conic-gradient(#fff 0 18deg, #202a3b 18deg 36deg);
+    right: 14%;
+    bottom: 80px;
+    animation: ballBounce 2s ease-in-out infinite;
+}
+
+.comic-caption {
+    position: absolute;
+    right: 0;
+    top: 12%;
+    padding: 12px 20px;
+    background: var(--yellow);
+    color: var(--navy);
+    font-size: 24px;
+    font-weight: 1000;
+    font-style: italic;
+    transform: rotate(8deg);
+    border: 4px solid #061126;
+    box-shadow: 5px 5px 0 #061126;
+    animation: captionPop 2.5s ease-in-out infinite;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 11px 6%;
+    display: flex;
+    justify-content: space-between;
+    background: #061126;
+    color: var(--yellow);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+main {
+    width: 90%;
+    max-width: 1180px;
+    margin: 35px auto;
+}
+
+.feature-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #0c1d37;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 45px;
+}
+
+.feature-strip div {
+    padding: 20px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 900;
+    text-align: center;
+    border-right: 1px solid var(--border);
+}
+
+.feature-symbol {
+    color: var(--yellow);
+    font-size: 22px;
+    font-weight: 1000;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 32px;
+    margin-bottom: 32px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    margin: 7px 0;
+    font-size: 35px;
+    font-style: italic;
+    letter-spacing: -1px;
+}
+
+.section-heading h2 span {
+    color: var(--yellow);
+}
+
+.section-heading p, .auth-card p {
+    color: var(--muted);
+}
+
+.auth-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.auth-card {
+    padding: 25px;
+    background: #0b1a32;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-card::after {
+    content: "";
+    position: absolute;
+    height: 4px;
+    width: 80px;
+    background: var(--yellow);
+    top: 0;
+    left: 0;
+}
+
+.register-card::after {
+    background: var(--blue);
+}
+
+.card-number {
+    color: var(--yellow);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.auth-card h3 {
+    font-size: 23px;
+    margin: 10px 0 0;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 12px;
+    color: #d9e6fa;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+input, select {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    background: #07152d;
+    color: var(--white);
+    border: 1px solid #344b6b;
+    border-radius: 7px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 3px rgba(255, 201, 40, 0.12);
+}
+
+button {
+    border: 0;
+    border-radius: 7px;
+    padding: 13px 19px;
+    margin-top: 16px;
+    background: var(--yellow);
+    color: #07152d;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: #ffdc65;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.auth-card form button {
+    width: 100%;
+}
+
+.booking-controls {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 0.8fr;
+    gap: 18px;
+    padding: 20px;
+    background: #0a1930;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.slot-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    gap: 12px;
+}
+
+.slot-heading h3 {
+    font-size: 15px;
+}
+
+.slot-heading span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.slot-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.available-dot {
+    background: var(--green);
+}
+
+.booked-dot {
+    background: var(--red);
+}
+
+.selected-dot {
+    background: var(--yellow);
+}
+
+#slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 45px;
+    align-items: center;
+}
+
+#slots button {
+    margin: 0;
+    min-width: 100px;
+    background: #103e39;
+    color: #8ff0c4;
+    border: 1px solid #267b63;
+}
+
+#slots button.booked {
+    background: #49272e;
+    color: #ff9a9a;
+    border-color: #80404a;
+}
+
+#slots button.selected {
+    background: var(--yellow);
+    color: var(--navy);
+    border-color: var(--yellow);
+    box-shadow: 0 0 15px rgba(255, 201, 40, 0.4);
+}
+
+.quote-card {
+    padding: 20px;
+    margin-top: 25px;
+    background: #0a1930;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--yellow);
+    border-radius: 8px;
+}
+
+.quote-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.quote-label {
+    color: var(--green);
+}
+
+#quote {
+    margin-top: 12px;
+    color: var(--white);
+}
+
+#book-btn {
+    min-width: 220px;
+}
+
+#message {
+    min-height: 24px;
+    font-weight: bold;
+}
+
+#my-bookings {
+    padding-left: 22px;
+}
+
+#my-bookings li {
+    padding: 13px;
+    margin-bottom: 10px;
+    background: #0a1930;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+#my-bookings button {
+    margin: 8px 0 0 10px;
+    padding: 8px 13px;
+    background: var(--red);
+    color: white;
+}
+
+footer {
+    text-align: center;
+    padding: 42px 20px;
+    background: #050e1e;
+    border-top: 3px solid var(--yellow);
+}
+
+.footer-brand {
+    color: var(--yellow);
+    font-size: 30px;
+    font-weight: 1000;
+    font-style: italic;
+    letter-spacing: 3px;
+}
+
+footer h2 {
+    font-size: 19px;
+}
+
+footer p, footer small {
+    color: var(--muted);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@keyframes athleteFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -12px; }
+}
+
+@keyframes ballBounce {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-25px) rotate(180deg); }
+}
+
+@keyframes captionPop {
+    0%, 100% { scale: 1; }
+    50% { scale: 1.08; }
+}
+
+@keyframes raysSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes backgroundMove {
+    to { background-position: 90px 90px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (max-width: 850px) {
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .comic-scene {
+        opacity: 0.5;
+        right: -10%;
+        width: 60%;
+    }
+
+    .hero-content {
+        z-index: 3;
+    }
+
+    .feature-strip {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .booking-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 94%;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding: 45px 6%;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .comic-scene {
+        width: 75%;
+        opacity: 0.28;
+    }
+
+    .hero-bottom {
+        font-size: 9px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .auth-grid, .booking-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-strip {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .feature-strip div {
+        font-size: 9px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .slot-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .main-nav {
+        font-size: 12px;
+    }
+
+    .account-area {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
